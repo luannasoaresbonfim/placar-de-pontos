@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placar de Vôlei Profissional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="placar-container">
+        <h1>Placar de Vôlei</h1>
+        
+        <div class="sets-display">
+            <h2>Sets Ganhos</h2>
+            <div class="sets-content">
+                <p>Time A: <span id="setsA">0</span></p>
+                <p>Time B: <span id="setsB">0</span></p>
+            </div>
+        </div>
+
+        <div class="placar-times">
+            <div class="time time-a">
+                <h2 contenteditable="true" id="nomeTimeA">Time A</h2>
+                <div class="saque-indicador" id="saqueA">SAQUE</div>
+
+                <div class="pontuacao" id="pontosA">0</div>
+                
+                <button class="btn-ponto" onclick="adicionarPonto('A')">+ Ponto</button>
+                <button class="btn-subtrair" onclick="subtrairPonto('A')">- Ponto</button>
+
+                <div class="timeouts">
+                    <button class="btn-timeout" onclick="adicionarTimeout('A')">Tempo (1/2)</button>
+                    <span id="timeoutsA">0</span>/2
+                </div>
+            </div>
+
+            <div class="separador">
+                <span id="setAtualDisplay">Set 1</span>
+                <div id="trocaLadoMensagem" class="aviso-regra"></div>
+            </div>
+
+            <div class="time time-b">
+                <h2 contenteditable="true" id="nomeTimeB">Time B</h2>
+                <div class="saque-indicador" id="saqueB" style="visibility: hidden;">SAQUE</div>
+                
+                <div class="pontuacao" id="pontosB">0</div>
+                
+                <button class="btn-ponto" onclick="adicionarPonto('B')">+ Ponto</button>
+                <button class="btn-subtrair" onclick="subtrairPonto('B')">- Ponto</button>
+                
+                <div class="timeouts">
+                    <button class="btn-timeout" onclick="adicionarTimeout('B')">Tempo (1/2)</button>
+                    <span id="timeoutsB">0</span>/2
+                </div>
+            </div>
+        </div>
+
+        <div class="controles">
+            <button class="btn-reset-set" onclick="resetarSet()">Resetar Set</button>
+            <button class="btn-novo-jogo" onclick="resetarPlacarGeral()">Novo Jogo</button>
+        </div>
+
+        <div id="avisoRodizio" class="aviso-regra rodizio-aviso"></div>
+        <div id="mensagem" class="mensagem"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

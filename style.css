@@ -1,0 +1,308 @@
+/* Paleta de Cores Aprimorada:
+   - Rosa (Destaque/Pontuação): #E91E63 (Rosa mais profundo e elegante)
+   - Verde (Ação/Saque): #009688 (Verde água/Teal, moderno e contrastante)
+   - Branco/Fundo: #F8F8F8, #FFFFFF
+   - Contraste: #333
+*/
+
+body {
+    font-family: 'Montserrat', sans-serif; /* Fonte mais moderna */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* Fundo suave em gradiente, elegante e neutro */
+    background: linear-gradient(135deg, #f8f8f8 0%, #e0e0e0 100%); 
+}
+
+/* -- Container Principal -- */
+.placar-container {
+    background-color: #ffffff;
+    padding: 35px 40px;
+    border-radius: 20px;
+    /* Sombra mais suave e moderna */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); 
+    text-align: center;
+    width: 95%;
+    max-width: 700px;
+    border-top: 5px solid #E91E63; /* Detalhe superior em rosa */
+}
+
+/* -- Títulos -- */
+h1 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 700;
+}
+
+h2 {
+    color: #555;
+    margin-top: 0;
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+/* -- Display de Sets -- */
+.sets-display {
+    background-color: #ffebee; /* Fundo Rosa muito claro */
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    border: 1px solid #f0f0f0;
+}
+
+.sets-content {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #333;
+}
+
+/* -- Seção dos Times -- */
+.placar-times {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Alinhamento superior */
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.time {
+    flex-basis: 45%;
+    padding: 25px 15px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.time:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* -- Nomes dos Times -- */
+.time h2[contenteditable="true"] {
+    cursor: pointer;
+    padding-bottom: 5px;
+    border-bottom: 2px dashed transparent;
+    transition: border-bottom 0.2s;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+.time h2[contenteditable="true"]:hover {
+    border-bottom-color: #E91E63;
+}
+
+/* -- Pontuação -- */
+.pontuacao {
+    font-size: 6em;
+    font-weight: 900;
+    color: #E91E63; /* Rosa Principal */
+    margin: 10px 0 20px 0;
+    letter-spacing: -2px;
+    text-shadow: 2px 2px #f0f0f0;
+}
+
+/* -- Indicador de Saque -- */
+.saque-indicador {
+    position: absolute;
+    top: -15px; /* Sai um pouco da caixa */
+    right: 15px;
+    background-color: #009688; /* Verde/Teal */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 8px rgba(0, 150, 136, 0.4);
+}
+
+/* -- Botões de Ponto e Subtrair -- */
+button {
+    padding: 12px 22px;
+    margin: 5px 8px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 3px 0 #999;
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #999;
+}
+
+.btn-ponto {
+    background-color: #4CAF50; /* Verde clássico para ação principal */
+    color: white;
+    box-shadow: 0 3px 0 #388E3C;
+}
+
+.btn-ponto:hover {
+    background-color: #388E3C;
+}
+
+.btn-subtrair {
+    background-color: #FF69B4; /* Rosa mais claro para subtrair */
+    color: white;
+    box-shadow: 0 3px 0 #E91E63;
+}
+
+.btn-subtrair:hover {
+    background-color: #E91E63;
+}
+
+/* -- Timeouts Detalhado -- */
+.timeouts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #555;
+    padding-top: 10px;
+    border-top: 1px dashed #eee;
+}
+
+.btn-timeout {
+    padding: 8px 12px;
+    font-size: 0.85em;
+    background-color: #B2DFDB; /* Azul/Verde claro para Tempo */
+    color: #004d40;
+    border-radius: 8px;
+    box-shadow: none;
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.btn-timeout:hover {
+    background-color: #80CBC4;
+}
+
+.timeouts span {
+    font-size: 1.1em;
+    color: #E91E63; 
+}
+
+/* -- Separador (Set Atual e Regras) -- */
+.separador {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-basis: 5%; /* Mais compacto */
+    padding-top: 50px;
+}
+
+#setAtualDisplay {
+    display: block;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #FFFFFF;
+    background-color: #009688; /* Verde/Teal */
+    padding: 8px 18px;
+    border-radius: 50px; /* Redondo */
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0, 150, 136, 0.3);
+}
+
+/* -- Avisos de Regra (Rodízio, Troca de Lado) -- */
+.aviso-regra {
+    padding: 10px 15px;
+    margin: 5px auto;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9em;
+    animation: bounce 0.8s infinite alternate; /* Animação para chamar a atenção */
+}
+
+#trocaLadoMensagem {
+    background-color: #FFC107; /* Amarelo/Atenção */
+    color: #333;
+    border: 1px solid #FF9800;
+    box-shadow: 0 2px 5px rgba(255, 193, 7, 0.4);
+}
+
+.rodizio-aviso {
+    background-color: #fce4ec; /* Rosa muito claro */
+    color: #E91E63;
+    border: 1px solid #FFCDD2;
+    visibility: hidden;
+    margin-top: 15px;
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-5px);
+    }
+}
+
+/* -- Controles inferiores -- */
+.controles {
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.controles button {
+    margin-top: 20px;
+    font-size: 1em;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+}
+
+.btn-reset-set {
+    background-color: #FF9800; /* Laranja */
+    color: white;
+}
+
+.btn-reset-set:hover {
+    background-color: #FB8C00;
+}
+
+.btn-novo-jogo {
+    background-color: #2196F3; /* Azul */
+    color: white;
+}
+
+.btn-novo-jogo:hover {
+    background-color: #1E88E5;
+}
+
+/* -- Mensagens de Fim de Set/Jogo -- */
+#mensagem {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    min-height: 20px; 
+    font-size: 1.2em;
+}
+
+.mensagem.vitoria {
+    background-color: #E8F5E9; /* Fundo Verde muito claro */
+    color: #1B5E20;
+    border: 2px solid #81C784;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.02);
+    }
+}
